@@ -1,0 +1,56 @@
+{
+  "upper": {
+    "mode": "edge",
+    "rounding": "down",
+    "threshold": 16,
+    "denominator": 1000000000,
+    "entryStates": 17112,
+    "minEntry": 1085368,
+    "maxEntry": 1098997
+  },
+  "mass": {
+    "mode": "mass",
+    "rounding": "down",
+    "threshold": 16,
+    "denominator": 1000000000,
+    "entryStates": 17112,
+    "minEntry": 920851,
+    "maxEntry": 925547
+  },
+  "fifteenUpper": {
+    "mode": "gate-max",
+    "rounding": "up",
+    "threshold": 15,
+    "denominator": 1000000000,
+    "entryStates": 17112,
+    "minEntry": 47119364,
+    "maxEntry": 47215287
+  },
+  "fifteenMin": {
+    "mode": "gate-min",
+    "rounding": "up",
+    "threshold": 15,
+    "denominator": 1000000000,
+    "entryStates": 17112,
+    "minEntry": 23441211,
+    "maxEntry": 23499337
+  },
+  "fourteenMin": {
+    "mode": "gate-min",
+    "rounding": "down",
+    "threshold": 14,
+    "denominator": 1000000000,
+    "entryStates": 17112,
+    "minEntry": 212999118,
+    "maxEntry": 213281808
+  },
+  "fourteenMax": {
+    "mode": "gate-max",
+    "rounding": "up",
+    "threshold": 14,
+    "denominator": 1000000000,
+    "entryStates": 17112,
+    "minEntry": 384745848,
+    "maxEntry": 385100543
+  }
+}

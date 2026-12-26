@@ -1,0 +1,6 @@
+name = "threes-bound"
+version = "0.1.0"
+defaultTargets = ["Threes.Trusted", "Threes.Export"]
+
+[[lean_lib]]
+name = "Threes"
