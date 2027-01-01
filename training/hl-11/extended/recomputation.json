@@ -1,0 +1,16 @@
+{
+  "new": {
+    "actions": "7c4b911af94b57e3ee28e53cddbc6c4e07f824f8e711d589db72d29a600784b3",
+    "binary": "f5984a200a79396852948da5fccb624ef54f892e00c48aeefd6ed87a75e3509e",
+    "games": 128,
+    "python": 96,
+    "steps": 223485
+  },
+  "old": {
+    "actions": "7d086e71b8671beebef4b0785062abccaa4346095542e41d704d8e3913a3d452",
+    "binary": "f5984a200a79396852948da5fccb624ef54f892e00c48aeefd6ed87a75e3509e",
+    "games": 128,
+    "python": 96,
+    "steps": 223778
+  }
+}

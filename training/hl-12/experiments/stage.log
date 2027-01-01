@@ -1,0 +1,15 @@
+screen 0 1280 {'old': 1226, 'near': 1221, 'bold': 1215, 'balanced': 1189, 'trend': 1228, 'shape': 716}
+screen 1 640 {'old': 450, 'near': 497, 'bold': 463, 'balanced': 435, 'trend': 471, 'shape': 383}
+screen 2 768 {'old': 559, 'near': 564, 'bold': 543, 'balanced': 532, 'trend': 563, 'shape': 528}
+screen 3 768 {'old': 592, 'near': 590, 'bold': 576, 'balanced': 563, 'trend': 585, 'shape': 576}
+screen 4 512 {'old': 195, 'near': 214, 'bold': 188, 'balanced': 189, 'trend': 205, 'shape': 196}
+retest 0 1792 {'old': 1720, 'trend': 1722, 'near': 1713}
+retest 1 1152 {'old': 869, 'near': 887, 'trend': 863}
+retest 2 1280 {'old': 960, 'near': 939, 'trend': 936}
+retest 3 1120 {'old': 854, 'near': 845, 'trend': 823}
+retest 4 832 {'old': 356, 'near': 311, 'trend': 340}
+pooled 0 3072 {'old': 2946, 'trend': 2950, 'near': 2934}
+pooled 1 1792 {'old': 1319, 'near': 1384, 'trend': 1334}
+pooled 2 2048 {'old': 1519, 'near': 1503, 'trend': 1499}
+pooled 3 1888 {'old': 1446, 'near': 1435, 'trend': 1408}
+pooled 4 1344 {'old': 551, 'near': 525, 'trend': 545}

@@ -1,0 +1,26 @@
+{
+  "analysis": "bbe43a1664cfb7d2c3264462b1d3386890bed1612a05e19938252d04af4ee66f",
+  "paired": "514848b500cefca39796bed53e2b0dc700b2142c16005b2649ac8c37c883ddde",
+  "primary": "a1d42ba09af275802d8352b0d9a96b92e6e4a2b5d77e2ec926274166ca592fac",
+  "replayNew": 16384,
+  "replayOld": 16384,
+  "replication": "b36295b0b6feda0efddd964654fb882f5d998c901c4b90c9bc91560ffc999237",
+  "samples": {
+    "new": {
+      "actions": "7c4b911af94b57e3ee28e53cddbc6c4e07f824f8e711d589db72d29a600784b3",
+      "binary": "f5984a200a79396852948da5fccb624ef54f892e00c48aeefd6ed87a75e3509e",
+      "games": 128,
+      "python": 96,
+      "steps": 223485
+    },
+    "old": {
+      "actions": "7d086e71b8671beebef4b0785062abccaa4346095542e41d704d8e3913a3d452",
+      "binary": "f5984a200a79396852948da5fccb624ef54f892e00c48aeefd6ed87a75e3509e",
+      "games": 128,
+      "python": 96,
+      "steps": 223778
+    }
+  },
+  "stability": "3641315610358ad7c35499341a0a7b51e828cac3816d18ecf0f5713eaa04e02b",
+  "summary": "4464910d7b3e6c472ac75f013e91e0c147f68dccda35c46ba8a6fb0888c2bf25"
+}

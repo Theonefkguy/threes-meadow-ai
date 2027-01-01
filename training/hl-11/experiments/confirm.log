@@ -1,0 +1,4 @@
+confirm base-0 games=792 pairs=319 wins=319 changed=0 steps=113406 cpu=69.124754 us=609.5335
+confirm near-0 games=792 pairs=338 wins=335 changed=778 steps=110283 cpu=85.096221 us=771.6168
+confirm far-0 games=792 pairs=336 wins=333 changed=773 steps=110496 cpu=74.455941 us=673.8338
+selected table near

@@ -1,0 +1,8 @@
+zones 1 near [('flat', 482, 191.2), ('shape', 488, 255.3), ('near', 484, 257.9), ('mix', 487, 257.6)]
+zones 2 old [('flat', 556, 123.9), ('shape', 566, 177.4), ('near', 580, 182.1), ('mix', 578, 182.6)]
+zones 3 old [('flat', 529, 265.6), ('shape', 534, 390.5), ('near', 543, 385.8), ('mix', 532, 389.0)]
+zones 4 old [('flat', 234, 1078.2), ('shape', 218, 1360.1), ('near', 244, 1342.0), ('mix', 246, 1345.8)]
+zconfirm 1 near [('flat', 694, 205.1), ('shape', 656, 261.7)]
+zconfirm 2 old [('flat', 704, 144.2), ('near', 723, 208.2)]
+zconfirm 3 old [('flat', 600, 311.5), ('near', 608, 445.5)]
+zconfirm 4 old [('flat', 280, 1157.3), ('mix', 282, 1437.9)]

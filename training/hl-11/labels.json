@@ -1,0 +1,17 @@
+{
+  "afterstates": 1533410,
+  "eligible": 11513,
+  "games": 49152,
+  "held": 307352,
+  "heldGames": 2298,
+  "heldGoals": 741,
+  "hits12288": 3673,
+  "hits1536": 48057,
+  "hits3072": 44423,
+  "hits6144": 28520,
+  "lateSteps": 13670486,
+  "reached": 11544,
+  "steps": 78496449,
+  "successes": 3709,
+  "totalScore": 27432748626
+}

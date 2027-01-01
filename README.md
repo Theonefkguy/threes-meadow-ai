@@ -2,6 +2,8 @@
 
 [Play in your browser](https://theonefkguy.github.io/threes-meadow-ai/) · **English** | [简体中文](README.zh-CN.md)
 
+**[HL-12 research release](RL-HL-12.md)** · 2,876 wins in 16,384 fresh games (17.55% reached 12288) vs 16.00% for HL-11 on the same starts. A separate 512-game single-thread run averaged 89.86 µs per move on an Apple M5 Pro. [Native code, weights and replay checks](training/hl-12/)
+
 A high-performance Threes AI you can watch, interrupt and play alongside. Multi-stage temporal-difference learning of four- and five-cell n-tuple tables meets six-ply expectimax with probability cutoffs. The model runs entirely on your device: no account, API key or inference server needed.
 
 **74.0% reached 6144 · 11.7% reached 12288 · 4,096 games of the website AI under the official bonus cycle.**

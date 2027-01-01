@@ -1,0 +1,36 @@
+{
+  "comparisons": {
+    "0": {
+      "archive": "7fb97727043051b4d156c359c79ac2193d608d1ef88b169cadb182c753f7997d",
+      "manifest": "078a0c7a59a71475e836a2cd3d3fe10d381cba483d5dbc17ead65dca3d924e69",
+      "stage": {
+        "ci": [
+          0.016349326805367527,
+          0.10588734419593288
+        ],
+        "control": 308,
+        "gain": 0.0611183355006502,
+        "mcnemarExact": 0.0089880580969739,
+        "n": 769,
+        "new": 355,
+        "onlyControl": 132,
+        "onlyNew": 179
+      },
+      "wins": {
+        "ci": [
+          0.006668277443312536,
+          0.04020672255668746
+        ],
+        "control": 305,
+        "gain": 0.0234375,
+        "mcnemarExact": 0.007305618977875503,
+        "n": 2048,
+        "new": 353,
+        "onlyControl": 130,
+        "onlyNew": 178
+      }
+    }
+  },
+  "formal": "3d466c09fde123345f72bd20a55217dfe4bc8261681a311eefc3885894b648b7",
+  "mode": 0
+}

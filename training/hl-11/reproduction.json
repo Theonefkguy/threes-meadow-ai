@@ -1,0 +1,17 @@
+{
+  "binary": "f5984a200a79396852948da5fccb624ef54f892e00c48aeefd6ed87a75e3509e",
+  "panels": {
+    "a": {
+      "digest": "a4425499f8e988ead84d95043148ff22d66f19ad89ecf045fae75439af89dfcf",
+      "n": 64,
+      "steps": 109981,
+      "wins": 9
+    },
+    "b": {
+      "digest": "0a8c97c94cbf28c8f211964cba0856c55a9a266223ca8a7cb581a0e6927d7b19",
+      "n": 64,
+      "steps": 111419,
+      "wins": 13
+    }
+  }
+}

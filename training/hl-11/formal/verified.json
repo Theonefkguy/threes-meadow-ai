@@ -1,0 +1,16 @@
+{
+  "files": {
+    "a.clock": "f78427bafd1a9dcb861a89b65cd3984b82554821b8639db7bad51374cae0546e",
+    "a.json": "6ed971eb9bfa39ca14034f95586332985b805aef63936fb6064e6ad278e67d35",
+    "a.txt.gz": "92c03ee6e676e89d021d90e9e4558b070a52a081a7c38ccf8ebd179527dd909f",
+    "b.clock": "a159d83e304970a6bbb26f8cb6637d6ddc77ab178e3bc495641bf0eb327e12fb",
+    "b.json": "85d4e9149d118d635892d9ec96a79daa059de69ee55fd4346f798cd47a79b0bd",
+    "b.txt.gz": "8ec532ae8a6cfb9f52d66a50bcfcec1407fdb3ef57bea0fb2be66a7cd3fb0a0f",
+    "excluded.txt.gz": "4019390a0215448cdf6a92405b007a55d4afc1efafccee0d21b5984f8fae37b4",
+    "freeze.json": "1ab936ef11f71a491275c0292c36b47a4103b92c5b714cf756d7ca74e0333071",
+    "results.json": "bd4c6347624fc1194fd0cb906d09ffd6f4d2359fb63a5842339047383ef276de",
+    "starts.json": "6900d4c5d33e88727afbe4e5932480baf9802d32d38de6a01a20f6f0f1c1feb3"
+  },
+  "independentNative": 2048,
+  "python": 8
+}

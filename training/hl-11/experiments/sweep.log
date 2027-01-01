@@ -1,0 +1,6 @@
+sweep base-0 games=512 pairs=190 wins=189 changed=493 steps=71610 cpu=42.016659 us=586.7429
+sweep direct-0 games=512 pairs=216 wins=215 changed=503 steps=70840 cpu=40.441433 us=570.8841
+sweep near-0 games=512 pairs=228 wins=227 changed=502 steps=72473 cpu=56.545707 us=780.2314
+sweep mixed-0 games=512 pairs=211 wins=207 changed=504 steps=70951 cpu=52.964945 us=746.5003
+sweep space-0 games=512 pairs=216 wins=210 changed=501 steps=69749 cpu=52.577423 us=753.8090
+sweep far-0 games=512 pairs=217 wins=216 changed=502 steps=71189 cpu=48.806959 us=685.5969

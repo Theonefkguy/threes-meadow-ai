@@ -1,0 +1,7 @@
+games 63488 eligible 24125 successes 16656 heldGames 4791 heldGoals 3310 afterstates 3879295 held 772246
+iteration 0 holdout 772246 rmse 1.02652 0.384174 0.766558 0.636073
+iteration 1 holdout 772246 rmse 1.02013 0.373788 0.758478 0.587067
+iteration 2 holdout 772246 rmse 1.02036 0.372459 0.758464 0.582507
+iteration 3 holdout 772246 rmse 1.02189 0.372539 0.75985 0.581893
+iteration 4 holdout 772246 rmse 1.02371 0.372984 0.761498 0.582348
+best 1 2 2 3

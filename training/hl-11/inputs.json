@@ -1,0 +1,38 @@
+{
+  "confirm": {
+    "combined": "25fc15628d46edeb12f8f13c8b3edf8c62daa7871f38b8dadf598c2a268f8b70",
+    "games": 2048,
+    "hashes": {
+      "../hl-10/focused/formal/a.txt.gz": "61e8099b3d3ba928e08f48076cb2e8a2ecec50acd91ec5a2b2284ed63ea9056e",
+      "../hl-10/focused/formal/b.txt.gz": "89144008cbfbdf255a4cbefc26202fd90e1b255783a8ad93676c4478c76abe98"
+    }
+  },
+  "dev": {
+    "combined": "f735c297f8e3cca12a9bb5e3f56b3252663f3c42d8298d2b3157cd5a698e20e1",
+    "games": 2048,
+    "hashes": {
+      "../hl-10/formal/a.txt.gz": "8b50e8617ef2d84857c06473f8c0e10839d195926dfd90275f8d9967e2bc1794",
+      "../hl-10/formal/b.txt.gz": "7544e411d98f9edb6fedb7fb744569feeea3ded755e5c44b570ac6f2cb745b8e"
+    }
+  },
+  "reserve": {
+    "combined": "17b0cc4555b91093f55cd74e1172e2e509374516eaa04226c4906a4987721ccc",
+    "games": 2048,
+    "hashes": {
+      "../hl-100us/wide-a.txt.gz": "6d06b7351a9923aa9428fd6499e079c25fa6f395764804a6b02144dba4cb6df2",
+      "../hl-100us/wide-b.txt.gz": "fd820cd5ba5206e2b53234c70d3d12e50806b8e73fbcb3dcdcf98e2fa0bcd68d"
+    }
+  },
+  "train": {
+    "combined": "5ce610c266b9cad4c24bddde87d67e92d303ade9fb87e82e40e8c3e3506227ef",
+    "games": 49152,
+    "hashes": {
+      "../hl-7/formal/a.txt.gz": "7d14d9a38db9210f655f9fa4368b6b4a7cd642bbe799b59e6f8effcf0c1c8bcb",
+      "../hl-7/formal/b.txt.gz": "474fad281c39d9766db7617e08accd2aa63349c81e6417022bfa77dec61ebea7",
+      "../hl-8/formal/a.txt.gz": "e00b77be12cfde71c66e22c7e8d95034dc506babaf9c056170739de73ad63213",
+      "../hl-8/formal/b.txt.gz": "ba3ca1afa1940c1b0c31f43d29b75fc0c52ce804388041deabe5104eb6c3f9fb",
+      "../hl-9/formal/a.txt.gz": "9c94de32222c6bda1719db59b3f3ca2f1360024fdabae671873dd7b84c6288e9",
+      "../hl-9/formal/b.txt.gz": "d82e2b60685e594760ec4f42c4892225d55f327fcb6f5bfe8c20ec662a528202"
+    }
+  }
+}

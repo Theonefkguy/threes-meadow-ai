@@ -1,0 +1,3 @@
+budget near-0 games=320 pairs=144 wins=144 changed=316 steps=43847 cpu=33.730736 us=769.2826
+budget near-1 games=320 pairs=135 wins=135 changed=316 steps=44503 cpu=67.595044 us=1518.8874
+budget near-2 games=320 pairs=132 wins=132 changed=316 steps=44767 cpu=135.388155 us=3024.2847
