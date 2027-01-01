@@ -1,0 +1,38 @@
+{
+  "games": 128,
+  "identical": 123,
+  "positions": 231071,
+  "matching": 231066,
+  "differences": [
+    {
+      "seed": 1732923327,
+      "turn": 1677,
+      "expected": "up",
+      "direction": "left"
+    },
+    {
+      "seed": 3140459302,
+      "turn": 1715,
+      "expected": "down",
+      "direction": "up"
+    },
+    {
+      "seed": 1175420370,
+      "turn": 1136,
+      "expected": "left",
+      "direction": "down"
+    },
+    {
+      "seed": 1598015626,
+      "turn": 1766,
+      "expected": "right",
+      "direction": "left"
+    },
+    {
+      "seed": 1024816863,
+      "turn": 1819,
+      "expected": "down",
+      "direction": "left"
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 // Text-only localization; gameplay and model inputs are language-independent.
 export const english = {
+  "HL-12 · 动态搜索（默认）": "HL-12 · Adaptive search (default)",
+  "V31 · 六层搜索（17 MB）": "V31 · Six-ply search (17 MB)",
+  "V31 · 六层完整精度（30 MB）": "V31 · Full precision (30 MB)",
+  "HL-12 按局面调整搜索深度，首次下载约 6.6 MB，在本机运行。原生版在 16,384 局中有 17.55% 合成 12288。": "HL-12 adjusts search depth to the board and runs on your device after a 6.6 MB download. The native build reached 12288 in 17.55% of 16,384 games.",
+  "实验报告": "Results",
+  "HL-12 加载失败，已切换到 V31。": "HL-12 could not load. Switched to V31.",
+  "已剪枝": "Pruned",
+  "仅比较进入最后一轮的方向。": "Only the final candidates are compared.",
+  "HL-12 · {depth} 层 · {note}": "HL-12 · {depth} ply · {note}",
   "与最佳的差距": "Gap to best",
   "还在袋里": "In the bag",
   "已发出": "Dealt",
@@ -46,12 +55,9 @@ export const english = {
   "AI 策略": "AI strategy",
   "AI 自动玩": "Play with AI",
   "停止 AI": "Stop AI",
-  "六层剪枝搜索（默认）": "Six-ply search (default)",
-  "六层剪枝搜索 · 完整精度（下载约 30 MB）": "Six-ply search · full precision (30 MB download)",
   "强化学习 · 第四版": "RL · V4",
   "经典搜索": "Classic search",
   "从当前棋盘接手，点击停止或手动操作即可接管。": "Starts from your board. Stop the AI or make a move to take over.",
-  "默认使用 V31 模型与六层剪枝搜索。模型下载约 17 MB，首次使用时下载，之后在你的设备上运行。完整精度版使用 32 位原始精度的 5 格表（下载约 30 MB）；配对测试中两种精度的成绩相同。": "The default uses the V31 model and six-ply search. The 17 MB model download happens on first use; it then runs on your device. The full-precision option uses the 5-cell tables at their original 32-bit precision (30 MB download); in a paired test both precisions scored the same.",
   "正在下载模型 {loaded} / {total} MB（{percent}%）": "Downloading the model: {loaded} / {total} MB ({percent}%)",
   "模型下载进度": "Model download",
   "完整模型暂时无法加载，已改用 V23 模型。": "The full model could not load. Using the V23 model instead.",
@@ -146,6 +152,6 @@ export function applyLanguage() {
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   document.querySelector('#language').value = language;
   document.querySelector('meta[name="description"]').content = language === 'en'
-    ? 'Play Threes Meadow with a six-ply AI. Free, on-device, no account required.'
-    : '合三：体验六层搜索 AI，免费试玩，本机运行，无需账号。';
+    ? 'Play Threes Meadow with the adaptive HL-12 AI. Free, on-device, no account required.'
+    : '和 HL-12 一起玩合三，免费试玩，本机运行，无需账号。';
 }

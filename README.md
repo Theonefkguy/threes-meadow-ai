@@ -2,15 +2,17 @@
 
 [Play in your browser](https://theonefkguy.github.io/threes-meadow-ai/) · **English** | [简体中文](README.zh-CN.md)
 
-**[HL-12 research release](RL-HL-12.md)** · 2,876 wins in 16,384 fresh games (17.55% reached 12288) vs 16.00% for HL-11 on the same starts. A separate 512-game single-thread run averaged 89.86 µs per move on an Apple M5 Pro. [Native code, weights and replay checks](training/hl-12/)
+Watch HL-12 play Threes Meadow, ask for a move or take over at any point. The AI runs on your device without an account or an inference server.
 
-A high-performance Threes AI you can watch, interrupt and play alongside. Multi-stage temporal-difference learning of four- and five-cell n-tuple tables meets six-ply expectimax with probability cutoffs. The model runs entirely on your device: no account, API key or inference server needed.
-
-**74.0% reached 6144 · 11.7% reached 12288 · 4,096 games of the website AI under the official bonus cycle.**
+**HL-12 reached 12288 in 2,876 of 16,384 fresh games (17.55%).** The native build reached 6144 in 73.40% of games and averaged 740,138 points. HL-11 reached 12288 in 16.00% on the same starts. A separate single-thread run of 512 games on an Apple M5 Pro averaged 89.86 µs per move. [Study](RL-HL-12.md) · [Native code and weights](training/hl-12/)
 
 ## Play
 
-Open the [live demo](https://theonefkguy.github.io/threes-meadow-ai/), use the English default or switch to 中文, and press **Play with AI**. Use arrow keys, swipe, or the direction buttons to take over. The default V31 model is a 17 MB gzip download (32 MB decoded) fetched on first use, with a progress bar. A full-precision option (30 MB download) uses the 5-cell tables at their original 32-bit precision instead of 16-bit; in 4,096 paired games both scored the same (12288: 9.8% vs 9.9%, 91% of games identical move for move; [V42](RL-V42-PRECISION.md)). The V4 search and a classic heuristic search remain selectable for comparison.
+Open the [live demo](https://theonefkguy.github.io/threes-meadow-ai/) and press **Play with AI**. Choose **Analysis mode** for suggestions, search depth and the public card counts. Use arrow keys, swipe or press a direction button to take over. Switch between English and 中文 at the top of the page.
+
+HL-12 is the default. The browser downloads a 6.6 MB model on first use and runs the C++ search in a WebAssembly worker. Browser timing varies by device. Across 231,071 positions from 128 archived games, the browser engine agreed with the native build on 231,066 moves. [Web build and replay checks](scripts/hl12/)
+
+The strategy menu also offers the V31 six-ply search (17 MB), V31 full precision (30 MB), V4 and classic search. The earlier V43 results below refer to the six-ply V31 option.
 
 ## Video
 
@@ -22,7 +24,7 @@ Watch **How a Threes AI Actually Thinks** on YouTube.
 
 V41 used six-ply search only once a 6144 was on the board. Using it from the first move (cutoff 0.005, up to 400 ms per move) helps the middle game too. 4,096 paired whole games, same seeds and weights as V41:
 
-| Metric | 5-ply until 6144, then 6-ply (V41) | 6-ply throughout (website) |
+| Metric | 5-ply until 6144, then 6-ply (V41) | 6-ply throughout (V43) |
 |---|---:|---:|
 | Reach 3072 | 96.7% | 97.0% |
 | Reach 6144 | 67.9% | **74.0%** |
@@ -34,7 +36,7 @@ Both primary comparisons pass Holm correction (6144 +6.1 pp, p = 1.4e-9; 12288 +
 
 ## V41: deeper search after 6144
 
-Once a 6144 is on the board, the website AI now searches 6 moves ahead with finer pruning (cutoff 0.005) instead of 5 (cutoff 0.01), with up to 400 ms per move. In 4,096 paired whole games (shipped float16 weights, official bonus cycle, identical until the first 6144):
+Once a 6144 is on the board, the V41 AI searches 6 moves ahead with finer pruning (cutoff 0.005) instead of 5 (cutoff 0.01), with up to 400 ms per move. In 4,096 paired whole games (shipped float16 weights, official bonus cycle, identical until the first 6144):
 
 | Metric | 5-ply after 6144 | 6-ply after 6144 (website) |
 |---|---:|---:|
@@ -124,7 +126,7 @@ python3 scripts/verify-release.py
 - `docs/`: reproducibility, comparison scope and publishing instructions.
 - `.github/workflows/pages.yml`: tests and checks before publishing only `dist/` to Pages.
 
-The current AI (V31) uses the V4 stage-0 table and, for stages 1–3 (max card 1536, 3072, 6144+), four-cell tables plus five-cell residual tables trained by parallel TD learning (V30/V31). It observes the board, preview candidates and publicly reconstructable bag counts; it does not read the shuffled future deck. See [AI.md](AI.md) for history and [RULES.md](RULES.md) for rule details.
+The V31 option uses the V4 stage-0 table and, for stages 1–3 (max card 1536, 3072, 6144+), four-cell tables plus five-cell residual tables trained by parallel TD learning (V30/V31). It observes the board, preview candidates and publicly reconstructable bag counts; it does not read the shuffled future deck. See [AI.md](AI.md) for history and [RULES.md](RULES.md) for rule details.
 
 ## License and attribution
 

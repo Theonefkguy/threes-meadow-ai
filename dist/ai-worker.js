@@ -1,8 +1,9 @@
-import {loadV4Policy} from './v4-policy.js?v=35';
-import { chooseMove } from './ai.js?v=35';
-import { loadModel } from './rl-model.js?v=35';
-import { chooseLearnedMove } from './rl-search.js?v=35';
-import { chooseFastMove, webSearchOptions } from './fast-search.js?v=35';
+import {loadV4Policy} from './v4-policy.js?v=36';
+import { chooseMove } from './ai.js?v=36';
+import { loadModel } from './rl-model.js?v=36';
+import { chooseLearnedMove } from './rl-search.js?v=36';
+import { chooseFastMove, webSearchOptions } from './fast-search.js?v=36';
+import { loadHL12 } from './hl12.js?v=36';
 // A failed V31 download is not retried on every move; it is retried once when the AI is started
 // again (the page marks the first request of each start as fresh).
 let v31Failed=false,fullFailed=false;
@@ -12,8 +13,19 @@ self.onmessage = async ({ data }) => {
   try {
     if(data.fresh)v31Failed=fullFailed=false;
     const options={remaining:data.remaining};
-    if(data.policy==='rl-fast'||data.policy==='rl-full'||data.policy==='rl-v4') {
+    if(data.policy==='rl-hl12'||data.policy==='rl-fast'||data.policy==='rl-full'||data.policy==='rl-v4') {
       let result,policy=data.policy,fallback;
+      if(policy==='rl-hl12'){
+        try {
+          const choose=await loadHL12(({loaded,total}) =>
+            self.postMessage({id:data.id,analysis:data.analysis,type:'progress',loaded,total}));
+          result=timed(()=>choose(data));
+        } catch (error) {
+          console.warn('HL-12 unavailable', error);
+          if (data.analysis) throw error;
+          policy='rl-fast'; fallback='hl12-load';
+        }
+      }
       if(policy==='rl-full'){
         // Full precision: the same search on the float32 residuals (30.4 MB download). If it cannot
         // load, continue with the standard model below.
@@ -24,7 +36,7 @@ self.onmessage = async ({ data }) => {
         }catch{fullFailed=true;policy='rl-fast';fallback='full-load';}
       }
       if(policy==='rl-fast'){
-        // Default (V31 release): five-move search, probability cutoff 0.01, clamped leaves,
+        // V31 release: five-move search, probability cutoff 0.01, clamped leaves,
         // 160 ms soft budget (since V43: six moves, cutoff 0.005, 400 ms on every move), on the V31 model: four-cell tables plus float16 five-cell residuals
         // for stages 1-3 (17.4 MB gzip download, 32 MB decoded, with progress reports). If it cannot load,
         // fall back to the V23 four-cell model, then to V4. Since V35 the search also uses the public

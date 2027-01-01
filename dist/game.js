@@ -1,7 +1,7 @@
-import { t, locale, setLanguage, applyLanguage } from './i18n.js?v=35';
-import { createGame, projectMove, score } from './engine.js?v=35';
-import { initialCounts, observePreview, initialCycle, observeCycle } from './card-memory.js?v=35';
-import { createAnalysis } from './analysis.js?v=35';
+import { t, locale, setLanguage, applyLanguage } from './i18n.js?v=36';
+import { createGame, projectMove, score } from './engine.js?v=36';
+import { initialCounts, observePreview, initialCycle, observeCycle } from './card-memory.js?v=36';
+import { createAnalysis } from './analysis.js?v=36';
 
 const boardEl = document.querySelector('#board');
 const nextEl = document.querySelector('#next-tile');
@@ -22,7 +22,7 @@ const directionArrows = { left:'←', right:'→', up:'↑', down:'↓' };
 function showAIMove(data) {
   const stage = data.policy?.startsWith('rl') ? [t('前期'),t('中期'),t('后期'),t('冲刺 12288')][data.stage] : '';
   const timed = Number.isFinite(data.searchMs);
-  const ms = timed ? data.searchMs.toLocaleString(locale(), { maximumFractionDigits: data.searchMs < 10 ? 1 : 0 }) : '';
+  const ms = !timed ? '' : data.searchMs < 0.05 ? '≈0' : data.searchMs.toLocaleString(locale(), { maximumFractionDigits: data.searchMs < 10 ? 1 : 0 });
   const values = { direction:t(directionNames[data.direction]), phase:stage ? t(' · {stage}策略', { stage }) : '', turns:game.turns+1, ms };
   const sentence = t(timed ? 'AI 向{direction}移动{phase} · 已完成 {turns} 步 · {ms} 毫秒' : 'AI 向{direction}移动{phase} · 已完成 {turns} 步', values);
   if (!aiStatus.replaceChildren) { aiStatus.textContent = sentence; return; }
@@ -42,8 +42,8 @@ const aiProgressBar = aiProgress.querySelector('progress');
 let aiRunning = false, aiWorker = null, aiTimer = null, aiWatchdog = null, aiRequest = 0, aiFresh = false;
 const directionNames = { left:'左', right:'右', up:'上', down:'下' };
 
-// Model download progress (first use of the default model, a 17.4 MB gzip download).
-const megabytes = n => (n / 1048576).toLocaleString(locale(), { minimumFractionDigits:1, maximumFractionDigits:1 });
+// Model download progress.
+const megabytes = n => (n / (aiPolicy.value==='rl-hl12' ? 1000000 : 1048576)).toLocaleString(locale(), { minimumFractionDigits:1, maximumFractionDigits:1 });
 function showProgress(loaded, total) {
   if (!total) return;
   const percent = Math.min(100, Math.floor(loaded / total * 100));
@@ -87,13 +87,13 @@ function scheduleAI() {
     armWatchdog();
     // Send visible state only, never game.deck or the random generator.
     // fresh: first request after a start, so the worker may retry a model that failed to load earlier.
-    aiWorker.postMessage({ id, board:game.board, next:game.next, remaining:publicCounts, cycle:publicCycle, policy:aiPolicy.value, fresh:aiFresh });
+    aiWorker.postMessage({ id, board:game.board, next:game.next, remaining:publicCounts, cycle:publicCycle, policy:aiPolicy.value, fresh:aiFresh, ...(aiPolicy.value==='rl-hl12' ? {reset:game.turns===0} : {}) });
     aiFresh = false;
   }, 230);
 }
 
 aiButton.addEventListener('click', () => {
-  if (aiRunning) { stopAI(); return; }
+  if (aiRunning) { stopAI(); analysis?.reset(); analysis?.update(); return; }
   if (game.over) { aiStatus.textContent = t('本局已结束，请先开始新一局。'); return; }
   cancelPreview();
   try {
@@ -108,11 +108,11 @@ aiButton.addEventListener('click', () => {
 });
 // Analysis mode (analysis.js): its requests share the AI worker and are marked data.analysis.
 const analysis = createAnalysis({
-  getState: () => ({ board: game.board, next: game.next, remaining: publicCounts, cycle: publicCycle, over: game.over, aiRunning, policy: aiPolicy.value }),
+  getState: () => ({ board: game.board, next: game.next, remaining: publicCounts, cycle: publicCycle, reset: game.turns===0, over: game.over, aiRunning, policy: aiPolicy.value }),
   send: message => { try { if (!aiWorker) createWorker(); aiWorker.postMessage(message); } catch { /* Analysis is optional. */ } }
 });
 function createWorker() {
-    aiWorker = new Worker('./ai-worker.js?v=35', { type:'module' });
+    aiWorker = new Worker('./ai-worker.js?v=36', { type:'module' });
     aiWorker.onmessage = ({ data }) => {
       if (data.analysis) { analysis?.onReply(data); return; }
       if (!aiRunning || data.id !== aiRequest) return;
@@ -125,7 +125,7 @@ function createWorker() {
       }
       if(data.fallback) {
         aiPolicy.value=['rl-fast','rl-full','rl-v4'].includes(data.policy)?data.policy:'classic';
-        aiStatus.textContent=data.fallback==='full-load'?t('完整精度模型暂时无法加载，已改用标准模型。'):data.fallback==='v31-load'?t('完整模型暂时无法加载，已改用 V23 模型。'):data.fallback==='fast-load'?t('剪枝搜索暂时无法加载，已切换第四版。'):data.fallback==='load'?t('模型暂时无法加载，已切换经典搜索。'):t('已超过模型训练范围，切换经典搜索。');
+        aiStatus.textContent=data.fallback==='hl12-load'?t('HL-12 加载失败，已切换到 V31。'):data.fallback==='full-load'?t('完整精度模型暂时无法加载，已改用标准模型。'):data.fallback==='v31-load'?t('完整模型暂时无法加载，已改用 V23 模型。'):data.fallback==='fast-load'?t('剪枝搜索暂时无法加载，已切换第四版。'):data.fallback==='load'?t('模型暂时无法加载，已切换经典搜索。'):t('已超过模型训练范围，切换经典搜索。');
       } else showAIMove(data);
       analysis?.onAIReply(data);
       commitMove(data.direction);
@@ -138,6 +138,8 @@ function createWorker() {
 aiPolicy.addEventListener('change',()=>{
   if(aiRunning)stopAI(t('策略已切换，点击 AI 自动玩继续。'));
   else aiStatus.textContent=t('策略已切换，点击 AI 自动玩从当前棋盘开始。');
+  analysis?.reset();
+  analysis?.update();
 });
 let best = 0;
 try { best = Number(localStorage.getItem('sumGardenBest')) || 0; } catch { /* Storage is optional. */ }
@@ -294,6 +296,7 @@ function startGame() {
   game.reset();
   publicCounts = initialCounts(game.board, game.next);
   publicCycle = initialCycle();
+  analysis?.reset();
   render();
   liveEl.textContent = t('新的一局。开局九张牌已发好。');
   boardEl.focus({ preventScroll: true });

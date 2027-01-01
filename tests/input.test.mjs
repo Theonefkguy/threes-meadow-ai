@@ -331,3 +331,16 @@ test('an unresponsive worker is terminated by the watchdog and replaced on the n
  assert(workers[0].terminated);assert.equal(ids['#ai-toggle'].attrs['aria-pressed'],'false');
  ids['#ai-toggle'].emit('click');flush();assert.equal(workers.length,2);assert.equal(workers[1].messages.length,1);
 });
+
+test('HL-12 gets public inputs and visibly switches to V31 if the engine fails to load',()=>{
+ const {ids,workers,engine,flush,setBoard}=setup();setBoard([0,3,0,0]);
+ ids['#ai-policy'].value='rl-hl12';ids['#ai-toggle'].emit('click');flush();
+ const worker=workers[0],message=worker.messages[0];
+ assert.equal(message.policy,'rl-hl12');
+ assert.equal(message.reset,true);
+ assert.deepEqual(Object.keys(message).sort(),['board','cycle','fresh','id','next','policy','remaining','reset']);
+ worker.onmessage({data:{id:message.id,direction:'left',policy:'rl-fast',fallback:'hl12-load',stage:0}});
+ assert.equal(ids['#ai-policy'].value,'rl-fast');
+ assert.match(ids['#ai-status'].textContent,/HL-12.*V31/);
+ flush();assert.equal(engine.turns,1);
+});

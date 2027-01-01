@@ -1,6 +1,6 @@
 // Analysis mode: shows the public hidden state (the 12-card bag, the bonus cycle) and the AI's view of
 // the four directions. Uses only information a player could infer; never reads the shuffled deck.
-import { t } from './i18n.js?v=35';
+import { t } from './i18n.js?v=36';
 
 const DIRS = ['left', 'right', 'up', 'down'];
 const NAMES = { left:'左', right:'右', up:'上', down:'下' };
@@ -18,7 +18,7 @@ export function createAnalysis({ getState, send }) {
   const bagLeft = document.querySelector('#an-bag-left'), cyclePos = document.querySelector('#an-cycle-pos'), cycleTag = document.querySelector('#an-cycle-tag');
   // bonusAt: block position where this block's bonus was previewed (seen while analysis was on), or null.
   let on = false, request = 0, timer = null, lastKey = '', sentKey = '', lastRec = null, bonusAt = null;
-  const keyOf = s => JSON.stringify([s.board, s.next, s.remaining, s.cycle]);
+  const keyOf = s => JSON.stringify([s.board, s.next, s.remaining, s.cycle, s.policy]);
 
   function renderBag(s) {
     bagEl.replaceChildren();
@@ -60,12 +60,12 @@ export function createAnalysis({ getState, send }) {
       : t('本轮奖励牌还没出现。预告之后那张是奖励牌的概率：{p}', { p: pct(chance, 1) });
   }
 
-  function showRec(values, direction, fromAI = false, key = '') {
-    lastRec = { values, direction, fromAI, key };
+  function showRec(values, direction, fromAI = false, key = '', legalMask, depth) {
+    lastRec = { values, direction, fromAI, key, legalMask, depth };
     recEl.replaceChildren();
     if (!values || !direction) { recNote.textContent = t('当前策略不提供各方向估值。'); setArrows(null); return; }
     // Rows stay in a fixed order (all four, illegal moves dimmed) so the panel does not jump between moves.
-    const all = DIRS.map((d, i) => ({ d, v: values[i] ?? null }));
+    const all = DIRS.map((d, i) => ({ d, v: values[i] ?? null, pruned: values[i] == null && Boolean(legalMask & (1 << i)) }));
     const rows = all.filter(r => r.v !== null).sort((a, b) => b.v - a.v);
     const best = rows[0].v, scale = Math.max(1, Math.abs(best));
     // Bars: the best move is full; the others shrink with their gap, on a scale of the largest gap
@@ -73,20 +73,22 @@ export function createAnalysis({ getState, send }) {
     const span = Math.max(0.005, ...rows.map(r => (best - r.v) / scale));
     for (const r of all) {
       const legal = r.v !== null, diff = legal ? (best - r.v) / scale : 0;
-      const row = el('div', `an-bar${r.d === direction ? ' an-best' : ''}${legal ? '' : ' an-illegal'}`);
+      const row = el('div', `an-bar${r.d === direction ? ' an-best' : ''}${legal || r.pruned ? '' : ' an-illegal'}`);
       const name = t(NAMES[r.d]), dir = el('span', 'an-dir', ARROWS[r.d]);
       dir.setAttribute('aria-label', name); dir.title = name; row.append(dir);
       const track = el('span', 'an-track'), fill = el('span', 'an-fill');
       fill.style.width = legal ? `${Math.max(8, 100 - 85 * diff / span)}%` : '0%';
       track.append(fill); row.append(track);
-      row.append(el('span', 'an-diff', !legal ? '—' : r.d === direction ? t('推荐') : `−${pct(diff, 2)}`));
+      row.append(el('span', 'an-diff', r.pruned ? t('已剪枝') : !legal ? '—' : r.d === direction ? t('推荐') : `−${pct(diff, 2)}`));
       recEl.append(row);
     }
     const margin = rows.length > 1 ? (best - rows[1].v) / scale : 1;
-    const verdict = rows.length < 2 ? t('只有一个方向可以走。')
+    const verdict = all.some(r => r.pruned) ? t('仅比较进入最后一轮的方向。')
+      : rows.length < 2 ? t('只有一个方向可以走。')
       : margin < 0.0025 ? t('险胜：前几个方向几乎一样好，选哪个差别很小。')
       : margin < 0.01 ? t('推荐方向略好一些。') : t('推荐方向明显更好。');
-    recNote.textContent = fromAI ? t('AI 刚才这一步：{verdict}', { verdict }) : verdict;
+    const note = fromAI ? t('AI 刚才这一步：{verdict}', { verdict }) : verdict;
+    recNote.textContent = legalMask === undefined ? note : t('HL-12 · {depth} 层 · {note}', { depth, note });
     setArrows(fromAI ? null : rows.map(r => ({ d: r.d, shade: 1 - (best - r.v) / scale / span })), direction);
   }
 
@@ -116,7 +118,7 @@ export function createAnalysis({ getState, send }) {
       if (key === lastKey) return;
       lastKey = sentKey = key;
       recNote.textContent = t('AI 正在计算…');
-      send({ id: ++request, analysis: true, board: s.board, next: s.next, remaining: s.remaining, cycle: s.cycle, policy: s.policy === 'rl-full' ? 'rl-full' : 'rl-fast' });
+      send({ id: ++request, analysis: true, board: s.board, next: s.next, remaining: s.remaining, cycle: s.cycle, policy: s.policy === 'rl-hl12' || s.policy === 'rl-full' ? s.policy : 'rl-fast', reset: s.reset });
     }, 120);
   }
 
@@ -125,7 +127,7 @@ export function createAnalysis({ getState, send }) {
     const s = getState();
     renderBag(s); renderCycle(s);
     // Re-draw the last suggestion (for example after a language change) if it still belongs here.
-    if (lastRec && (lastRec.fromAI || lastRec.key === keyOf(s))) showRec(lastRec.values, lastRec.direction, lastRec.fromAI, lastRec.key);
+    if (lastRec && (lastRec.fromAI || lastRec.key === keyOf(s))) showRec(lastRec.values, lastRec.direction, lastRec.fromAI, lastRec.key, lastRec.legalMask, lastRec.depth);
     if (s.over) { recEl.replaceChildren(); recNote.textContent = t('本局已结束。'); setArrows(null); return; }
     if (!s.aiRunning) requestRec();
   }
@@ -141,13 +143,13 @@ export function createAnalysis({ getState, send }) {
     get on() { return on; },
     // Replies to analysis requests (data.analysis); stale ones are ignored.
     onReply(data) {
-      if (!on || data.id !== request) return;
+      if (!on || data.id !== request || getState().aiRunning || sentKey !== keyOf(getState())) return;
       if (data.type === 'progress') { if (data.total) recNote.textContent = t('正在下载模型 {p}', { p: pct(data.loaded / data.total) }); return; }
-      if (data.error) { recNote.textContent = t('AI 暂时无法计算。'); return; }
-      showRec(data.values, data.direction, false, sentKey);
+      if (data.error) { lastKey = ''; recEl.replaceChildren(); setArrows(null); recNote.textContent = t('AI 暂时无法计算。'); return; }
+      showRec(data.values, data.direction, false, sentKey, data.legal, data.depth);
     },
     // The AI's own replies while it plays carry the same values.
-    onAIReply(data) { if (on) showRec(data.values, data.direction, true); },
-    reset() { lastKey = ''; }
+    onAIReply(data) { if (on) showRec(data.values, data.direction, true, '', data.legal, data.depth); },
+    reset() { request++; lastKey = ''; lastRec = null; recEl.replaceChildren(); setArrows(null); }
   };
 }
