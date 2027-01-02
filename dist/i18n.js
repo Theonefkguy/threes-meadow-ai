@@ -1,14 +1,17 @@
 // Text-only localization; gameplay and model inputs are language-independent.
 export const english = {
-  "HL-12 · 动态搜索（默认）": "HL-12 · Adaptive search (default)",
+  "HL-13 · 扩大搜索（默认）": "HL-13 · Wider search (default)",
+  "HL-12 · 动态搜索": "HL-12 · Adaptive search",
+  "HL-13 扩大搜索版首次下载约 6.6 MB，在本机运行。原生版在 2,048 局中有 23.54% 合成 12288。想更快看到走法可选 HL-12。": "HL-13 runs locally after a 6.6 MB model download. The native wide-search version reached 12288 in 23.54% of 2,048 games. Choose HL-12 for faster moves.",
+  "HL-13 加载失败，已切换到 V31。": "HL-13 could not load. Switched to V31.",
+
   "V31 · 六层搜索（17 MB）": "V31 · Six-ply search (17 MB)",
   "V31 · 六层完整精度（30 MB）": "V31 · Full precision (30 MB)",
-  "HL-12 按局面调整搜索深度，首次下载约 6.6 MB，在本机运行。原生版在 16,384 局中有 17.55% 合成 12288。": "HL-12 adjusts search depth to the board and runs on your device after a 6.6 MB download. The native build reached 12288 in 17.55% of 16,384 games.",
   "实验报告": "Results",
   "HL-12 加载失败，已切换到 V31。": "HL-12 could not load. Switched to V31.",
   "已剪枝": "Pruned",
   "仅比较进入最后一轮的方向。": "Only the final candidates are compared.",
-  "HL-12 · {depth} 层 · {note}": "HL-12 · {depth} ply · {note}",
+  "{model} · {depth} 层 · {note}": "{model} · {depth} ply · {note}",
   "与最佳的差距": "Gap to best",
   "还在袋里": "In the bag",
   "已发出": "Dealt",
@@ -152,6 +155,6 @@ export function applyLanguage() {
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   document.querySelector('#language').value = language;
   document.querySelector('meta[name="description"]').content = language === 'en'
-    ? 'Play Threes Meadow with the adaptive HL-12 AI. Free, on-device, no account required.'
-    : '和 HL-12 一起玩合三，免费试玩，本机运行，无需账号。';
+    ? 'Play Threes Meadow with the HL-13 wide-search AI. Free, on-device, no account required.'
+    : '和 HL-13 一起玩合三，免费试玩，本机运行，无需账号。';
 }

@@ -1,3 +1,9 @@
+# HL-13 wider search in the browser
+
+The default worker uses the [1 ms survey profile](../../training/hl-1ms/freeze.json), including the two bonus forecast settings. The 23.54% win rate and 876 µs per move refer to native runs. Browser timing depends on the device. The browser uses the same search parameters without a per-move time limit.
+
+With Emscripten 7.0.5 activated, run `python3 scripts/hl12/build.py --wide` from the repository root to build HL-13. It reuses the HL-12 bundle after checking all 16 files. Run `node --test tests/*.test.mjs` to check both versions, including all 2,155 moves of the first winning game in the wider search A0 archive.
+
 # HL-12 in the browser
 
 [Play](https://theonefkguy.github.io/threes-meadow-ai/) · [Native experiment](../../RL-HL-12.md) · [Frozen parameters](../../training/hl-12/selection.json)

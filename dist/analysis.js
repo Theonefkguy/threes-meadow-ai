@@ -1,6 +1,6 @@
 // Analysis mode: shows the public hidden state (the 12-card bag, the bonus cycle) and the AI's view of
 // the four directions. Uses only information a player could infer; never reads the shuffled deck.
-import { t } from './i18n.js?v=36';
+import { t } from './i18n.js?v=37';
 
 const DIRS = ['left', 'right', 'up', 'down'];
 const NAMES = { left:'左', right:'右', up:'上', down:'下' };
@@ -88,7 +88,7 @@ export function createAnalysis({ getState, send }) {
       : margin < 0.0025 ? t('险胜：前几个方向几乎一样好，选哪个差别很小。')
       : margin < 0.01 ? t('推荐方向略好一些。') : t('推荐方向明显更好。');
     const note = fromAI ? t('AI 刚才这一步：{verdict}', { verdict }) : verdict;
-    recNote.textContent = legalMask === undefined ? note : t('HL-12 · {depth} 层 · {note}', { depth, note });
+    recNote.textContent = legalMask === undefined ? note : t('{model} · {depth} 层 · {note}', { model: getState().policy === 'rl-hl13' ? 'HL-13' : 'HL-12', depth, note });
     setArrows(fromAI ? null : rows.map(r => ({ d: r.d, shade: 1 - (best - r.v) / scale / span })), direction);
   }
 
@@ -118,7 +118,7 @@ export function createAnalysis({ getState, send }) {
       if (key === lastKey) return;
       lastKey = sentKey = key;
       recNote.textContent = t('AI 正在计算…');
-      send({ id: ++request, analysis: true, board: s.board, next: s.next, remaining: s.remaining, cycle: s.cycle, policy: s.policy === 'rl-hl12' || s.policy === 'rl-full' ? s.policy : 'rl-fast', reset: s.reset });
+      send({ id: ++request, analysis: true, board: s.board, next: s.next, remaining: s.remaining, cycle: s.cycle, policy: s.policy.startsWith('rl-hl') || s.policy === 'rl-full' ? s.policy : 'rl-fast', reset: s.reset });
     }, 120);
   }
 

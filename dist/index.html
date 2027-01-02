@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#12363a">
-  <meta name="description" content="Play Threes Meadow with the adaptive HL-12 AI. Free, on-device, no account required.">
+  <meta name="description" content="Play Threes Meadow with the HL-13 wide-search AI. Free, on-device, no account required.">
   <title data-i18n="合三">Threes Meadow</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2312363a'/%3E%3Cpath d='M18 19h16c9 0 14 4 14 11 0 4-2 7-6 9 5 1 8 5 8 10 0 8-6 12-16 12H18v-9h16c4 0 6-1 6-4s-2-4-6-4h-9v-9h9c3 0 5-1 5-4s-2-4-5-4H18z' fill='%23ffd05a'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=36">
+  <link rel="stylesheet" href="./styles.css?v=37">
 </head>
 <body>
   <main class="app" aria-label="Threes Meadow game" data-i18n-aria="合三游戏">
@@ -57,7 +57,8 @@
     <section class="ai-controls" aria-label="Play with AI" data-i18n-aria="AI 自动玩">
       <label class="ai-label" for="ai-policy" data-i18n="AI 策略">AI strategy</label>
       <select id="ai-policy">
-        <option value="rl-hl12" selected data-i18n="HL-12 · 动态搜索（默认）">HL-12 · Adaptive search (default)</option>
+        <option value="rl-hl13" selected data-i18n="HL-13 · 扩大搜索（默认）">HL-13 · Wider search (default)</option>
+        <option value="rl-hl12" data-i18n="HL-12 · 动态搜索">HL-12 · Adaptive search</option>
         <option value="rl-fast" data-i18n="V31 · 六层搜索（17 MB）">V31 · Six-ply search (17 MB)</option>
         <option value="rl-full" data-i18n="V31 · 六层完整精度（30 MB）">V31 · Full precision (30 MB)</option>
         <option value="rl-v4" data-i18n="强化学习 · 第四版">RL · V4</option>
@@ -66,7 +67,7 @@
       <button id="ai-toggle" type="button" aria-pressed="false" data-i18n="AI 自动玩">Play with AI</button>
       <p id="ai-status" role="status" data-i18n="从当前棋盘接手，点击停止或手动操作即可接管。">Starts from your board. Stop the AI or make a move to take over.</p>
       <div class="ai-progress" id="ai-progress" hidden><progress max="100" value="0" aria-label="Model download" data-i18n-aria="模型下载进度"></progress></div>
-      <p class="ai-note"><span data-i18n="HL-12 按局面调整搜索深度，首次下载约 6.6 MB，在本机运行。原生版在 16,384 局中有 17.55% 合成 12288。">HL-12 adjusts search depth to the board and runs on your device after a 6.6 MB download. The native build reached 12288 in 17.55% of 16,384 games.</span> <a href="https://github.com/Theonefkguy/threes-meadow-ai/blob/main/RL-HL-12.md" target="_blank" rel="noopener" data-i18n="实验报告">Results</a></p>
+      <p class="ai-note"><span data-i18n="HL-13 扩大搜索版首次下载约 6.6 MB，在本机运行。原生版在 2,048 局中有 23.54% 合成 12288。想更快看到走法可选 HL-12。">HL-13 runs locally after a 6.6 MB model download. The native wide-search version reached 12288 in 23.54% of 2,048 games. Choose HL-12 for faster moves.</span> <a href="https://github.com/Theonefkguy/threes-meadow-ai/tree/main/training/hl-1ms" target="_blank" rel="noopener" data-i18n="实验报告">Results</a></p>
     </section>
 
     <section class="analysis" aria-label="Analysis" data-i18n-aria="分析模式">
@@ -96,6 +97,6 @@
     <footer><a href="https://github.com/Theonefkguy/threes-meadow-ai" data-i18n="源码与评测">Source &amp; benchmarks</a><p data-i18n="独立研究项目，与 Threes! / Sirvo 无隶属关系。">Independent research project, not affiliated with Threes! or Sirvo.</p></footer>
     <p id="move-status" class="sr-only" role="status" aria-live="polite"></p>
   </main>
-  <script type="module" src="./game.js?v=36"></script>
+  <script type="module" src="./game.js?v=37"></script>
 </body>
 </html>

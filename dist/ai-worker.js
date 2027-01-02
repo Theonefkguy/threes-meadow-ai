@@ -1,9 +1,9 @@
-import {loadV4Policy} from './v4-policy.js?v=36';
-import { chooseMove } from './ai.js?v=36';
-import { loadModel } from './rl-model.js?v=36';
-import { chooseLearnedMove } from './rl-search.js?v=36';
-import { chooseFastMove, webSearchOptions } from './fast-search.js?v=36';
-import { loadHL12 } from './hl12.js?v=36';
+import {loadV4Policy} from './v4-policy.js?v=37';
+import { chooseMove } from './ai.js?v=37';
+import { loadModel } from './rl-model.js?v=37';
+import { chooseLearnedMove } from './rl-search.js?v=37';
+import { chooseFastMove, webSearchOptions } from './fast-search.js?v=37';
+import { loadHL } from './hl12.js?v=37';
 // A failed V31 download is not retried on every move; it is retried once when the AI is started
 // again (the page marks the first request of each start as fresh).
 let v31Failed=false,fullFailed=false;
@@ -13,17 +13,17 @@ self.onmessage = async ({ data }) => {
   try {
     if(data.fresh)v31Failed=fullFailed=false;
     const options={remaining:data.remaining};
-    if(data.policy==='rl-hl12'||data.policy==='rl-fast'||data.policy==='rl-full'||data.policy==='rl-v4') {
+    if(data.policy==='rl-hl13'||data.policy==='rl-hl12'||data.policy==='rl-fast'||data.policy==='rl-full'||data.policy==='rl-v4') {
       let result,policy=data.policy,fallback;
-      if(policy==='rl-hl12'){
+      if(policy==='rl-hl12'||policy==='rl-hl13'){
         try {
-          const choose=await loadHL12(({loaded,total}) =>
+          const choose=await loadHL(policy, ({loaded,total}) =>
             self.postMessage({id:data.id,analysis:data.analysis,type:'progress',loaded,total}));
           result=timed(()=>choose(data));
         } catch (error) {
-          console.warn('HL-12 unavailable', error);
+          console.warn(policy+' unavailable', error);
           if (data.analysis) throw error;
-          policy='rl-fast'; fallback='hl12-load';
+          fallback=policy==='rl-hl13'?'hl13-load':'hl12-load'; policy='rl-fast';
         }
       }
       if(policy==='rl-full'){

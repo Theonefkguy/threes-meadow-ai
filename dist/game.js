@@ -1,7 +1,7 @@
-import { t, locale, setLanguage, applyLanguage } from './i18n.js?v=36';
-import { createGame, projectMove, score } from './engine.js?v=36';
-import { initialCounts, observePreview, initialCycle, observeCycle } from './card-memory.js?v=36';
-import { createAnalysis } from './analysis.js?v=36';
+import { t, locale, setLanguage, applyLanguage } from './i18n.js?v=37';
+import { createGame, projectMove, score } from './engine.js?v=37';
+import { initialCounts, observePreview, initialCycle, observeCycle } from './card-memory.js?v=37';
+import { createAnalysis } from './analysis.js?v=37';
 
 const boardEl = document.querySelector('#board');
 const nextEl = document.querySelector('#next-tile');
@@ -43,7 +43,7 @@ let aiRunning = false, aiWorker = null, aiTimer = null, aiWatchdog = null, aiReq
 const directionNames = { left:'左', right:'右', up:'上', down:'下' };
 
 // Model download progress.
-const megabytes = n => (n / (aiPolicy.value==='rl-hl12' ? 1000000 : 1048576)).toLocaleString(locale(), { minimumFractionDigits:1, maximumFractionDigits:1 });
+const megabytes = n => (n / (aiPolicy.value.startsWith('rl-hl') ? 1000000 : 1048576)).toLocaleString(locale(), { minimumFractionDigits:1, maximumFractionDigits:1 });
 function showProgress(loaded, total) {
   if (!total) return;
   const percent = Math.min(100, Math.floor(loaded / total * 100));
@@ -87,7 +87,7 @@ function scheduleAI() {
     armWatchdog();
     // Send visible state only, never game.deck or the random generator.
     // fresh: first request after a start, so the worker may retry a model that failed to load earlier.
-    aiWorker.postMessage({ id, board:game.board, next:game.next, remaining:publicCounts, cycle:publicCycle, policy:aiPolicy.value, fresh:aiFresh, ...(aiPolicy.value==='rl-hl12' ? {reset:game.turns===0} : {}) });
+    aiWorker.postMessage({ id, board:game.board, next:game.next, remaining:publicCounts, cycle:publicCycle, policy:aiPolicy.value, fresh:aiFresh, ...(aiPolicy.value.startsWith('rl-hl') ? {reset:game.turns===0} : {}) });
     aiFresh = false;
   }, 230);
 }
@@ -112,7 +112,7 @@ const analysis = createAnalysis({
   send: message => { try { if (!aiWorker) createWorker(); aiWorker.postMessage(message); } catch { /* Analysis is optional. */ } }
 });
 function createWorker() {
-    aiWorker = new Worker('./ai-worker.js?v=36', { type:'module' });
+    aiWorker = new Worker('./ai-worker.js?v=37', { type:'module' });
     aiWorker.onmessage = ({ data }) => {
       if (data.analysis) { analysis?.onReply(data); return; }
       if (!aiRunning || data.id !== aiRequest) return;
@@ -125,7 +125,7 @@ function createWorker() {
       }
       if(data.fallback) {
         aiPolicy.value=['rl-fast','rl-full','rl-v4'].includes(data.policy)?data.policy:'classic';
-        aiStatus.textContent=data.fallback==='hl12-load'?t('HL-12 加载失败，已切换到 V31。'):data.fallback==='full-load'?t('完整精度模型暂时无法加载，已改用标准模型。'):data.fallback==='v31-load'?t('完整模型暂时无法加载，已改用 V23 模型。'):data.fallback==='fast-load'?t('剪枝搜索暂时无法加载，已切换第四版。'):data.fallback==='load'?t('模型暂时无法加载，已切换经典搜索。'):t('已超过模型训练范围，切换经典搜索。');
+        aiStatus.textContent=data.fallback==='hl13-load'?t('HL-13 加载失败，已切换到 V31。'):data.fallback==='hl12-load'?t('HL-12 加载失败，已切换到 V31。'):data.fallback==='full-load'?t('完整精度模型暂时无法加载，已改用标准模型。'):data.fallback==='v31-load'?t('完整模型暂时无法加载，已改用 V23 模型。'):data.fallback==='fast-load'?t('剪枝搜索暂时无法加载，已切换第四版。'):data.fallback==='load'?t('模型暂时无法加载，已切换经典搜索。'):t('已超过模型训练范围，切换经典搜索。');
       } else showAIMove(data);
       analysis?.onAIReply(data);
       commitMove(data.direction);

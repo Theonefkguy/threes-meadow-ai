@@ -11,8 +11,9 @@ import factory from '../../dist/hl12-engine.js';
 
 export const read = path => readFileSync(new URL('../../'+path, import.meta.url));
 export const makePlayer = async () => initHL12(await factory(), read('dist/models/hl12.bin.gz'));
-export function archive(block) {
-  return gunzipSync(read('training/hl-12/formal/new/'+block+'.txt.gz'))
+export function archive(block, wide=false) {
+  const dir=wide?'training/hl-1ms/games/wide/':'training/hl-12/formal/new/';
+  return gunzipSync(read(dir+block+'.txt.gz'))
     .toString().trim().split('\n').map(line => {
       const [seed, top, finalBoard, , moves] = line.split(' ');
       return {seed:Number(seed), won:top==='15', finalBoard:BigInt(finalBoard), moves};

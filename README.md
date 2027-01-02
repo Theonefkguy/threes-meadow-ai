@@ -2,7 +2,7 @@
 
 [Play in your browser](https://theonefkguy.github.io/threes-meadow-ai/) · **English** | [简体中文](README.zh-CN.md)
 
-Watch HL-12 play Threes Meadow, ask for a move or take over at any point. The AI runs on your device without an account or an inference server.
+Watch HL-13 play Threes Meadow, ask for a move or take over at any point. The AI runs on your device without an account or an inference server.
 
 ## How much does a larger search budget buy?
 
@@ -24,7 +24,7 @@ All three strategies played the same 2,048 fresh starts. The wider search gained
 
 ## Earlier 100 µs experiments
 
-In a separate [16,384-game paired test](RL-HL-13.md), standard HL-13 won 2,876 games (17.55%) versus 2,869 for HL-12 (17.51%). It missed its 18% target. The [browser demo](https://theonefkguy.github.io/threes-meadow-ai/) still runs HL-12.
+In a separate [16,384-game paired test](RL-HL-13.md), standard HL-13 won 2,876 games (17.55%) versus 2,869 for HL-12 (17.51%). It missed its 18% target. The [browser demo](https://theonefkguy.github.io/threes-meadow-ai/) defaults to HL-13 with wider search.
 
 **HL-12 reached 12288 in 2,876 of 16,384 fresh games (17.55%).** The native build reached 6144 in 73.40% of games and averaged 740,138 points. HL-11 reached 12288 in 16.00% on the same starts. A separate single-thread run of 512 games on an Apple M5 Pro averaged 89.86 µs per move. [Study](RL-HL-12.md) · [Native code and weights](training/hl-12/)
 
@@ -32,7 +32,7 @@ In a separate [16,384-game paired test](RL-HL-13.md), standard HL-13 won 2,876 g
 
 Open the [live demo](https://theonefkguy.github.io/threes-meadow-ai/) and press **Play with AI**. Choose **Analysis mode** for suggestions, search depth and the public card counts. Use arrow keys, swipe or press a direction button to take over. Switch between English and 中文 at the top of the page.
 
-HL-12 is the default. The browser downloads a 6.6 MB model on first use and runs the C++ search in a WebAssembly worker. Browser timing varies by device. Across 231,071 positions from 128 archived games, the browser engine agreed with the native build on 231,066 moves. [Web build and replay checks](scripts/hl12/)
+HL-13 with wider search is the default. Select HL-12 for faster moves. The browser downloads a 6.6 MB model on first use and runs the C++ search in a WebAssembly worker. Browser timing varies by device. For HL-12, across 231,071 positions from 128 archived games, the browser engine agreed with the native build on 231,066 moves. [Web build and replay checks](scripts/hl12/)
 
 The strategy menu also offers the V31 six-ply search (17 MB), V31 full precision (30 MB), V4 and classic search. The earlier V43 results below refer to the six-ply V31 option.
 

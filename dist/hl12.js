@@ -1,8 +1,8 @@
-// HL-12 runs inside the AI worker. Its entire input is the visible board,
+// The shared HL-12 / HL-13 adapter runs inside the AI worker. Its entire input is the visible board,
 // the preview, and the bag and bonus counts inferred from public play.
-import { DIRECTIONS } from './engine.js?v=36';
-import { gunzipIfNeeded, readBody, stageForRanks } from './rl-model.js?v=36';
-import weights from './hl12-weights.js?v=36';
+import { DIRECTIONS } from './engine.js?v=37';
+import { gunzipIfNeeded, readBody, stageForRanks } from './rl-model.js?v=37';
+import weights from './hl12-weights.js?v=37';
 
 const ranks = new Map([0,1,2,...Array.from({length:13}, (_,i) => 3 << i)].map((face,i) => [face,i]));
 const rank = face => {
@@ -11,7 +11,7 @@ const rank = face => {
   return value;
 };
 
-export async function initHL12(engine, packed) {
+export async function initHL12(engine, packed, policy='rl-hl12') {
   const buffer = await gunzipIfNeeded(packed);
   if (buffer.byteLength !== weights.bytes) throw new Error('Incomplete HL-12 tables');
   if (globalThis.crypto?.subtle) {
@@ -47,14 +47,14 @@ export async function initHL12(engine, packed) {
       return v > -1e7 ? v : null;
     });
     return {direction:DIRECTIONS[move] ?? null, stage:stageForRanks(cells,4),
-      depth:engine._hl_depth(), values, legal, policy:'rl-hl12'};
+      depth:engine._hl_depth(), values, legal, policy};
   };
 }
 
-let pending;
+let pending, activePolicy;
 const listeners = new Set();
 async function download() {
-  const response = await fetch(new URL('./models/hl12.bin.gz?v=36', import.meta.url));
+  const response = await fetch(new URL('./models/hl12.bin.gz?v=37', import.meta.url));
   if (!response.ok) throw new Error('HL-12 download failed');
   let loaded = 0;
   const total = Number(response.headers.get('Content-Length')) || weights.compressed;
@@ -64,16 +64,17 @@ async function download() {
   });
 }
 
-export async function loadHL12(onProgress) {
+export async function loadHL(policy, onProgress) {
   if (onProgress) listeners.add(onProgress);
   try {
-    if (!pending) {
+    if (!pending || policy !== activePolicy) {
+      activePolicy = policy;
       pending = Promise.all([
-        import('./hl12-engine.js?v=36').then(({default:factory}) =>
-          factory({locateFile: file => new URL('./'+file+'?v=36',import.meta.url).href})),
+        (policy === 'rl-hl13' ? import('./hl13-engine.js?v=37') : import('./hl12-engine.js?v=37')).then(({default:factory}) =>
+          factory({locateFile: file => new URL('./'+file+'?v=37',import.meta.url).href})),
         download()
-      ]).then(([engine, packed]) => initHL12(engine, packed))
-        .catch(error => { pending = null; throw error; });
+      ]).then(([engine, packed]) => initHL12(engine, packed, policy))
+        .catch(error => { if (activePolicy === policy) pending = null; throw error; });
     }
     return await pending;
   } finally {
