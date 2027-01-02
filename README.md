@@ -4,6 +4,28 @@
 
 Watch HL-12 play Threes Meadow, ask for a move or take over at any point. The AI runs on your device without an account or an inference server.
 
+## How much does a larger search budget buy?
+
+**HL-13 reached 12,288 in 482 of 2,048 games (23.54%) at 876 µs per move.** On the same starts, standard HL-13 won 344 games (16.80%). We changed only search parameters and kept the executable and learned weights fixed.
+
+| Native strategy | Reached 6,144 | Reached 12,288 | Mean score | CPU time per move |
+|---|---:|---:|---:|---:|
+| HL-12 | 73.34% | 18.16% | 746,750 | 84.79 µs |
+| HL-13 | 74.22% | 16.80% | 738,985 | 89.66 µs |
+| HL-13 with wider search | 79.20% | **23.54%** | **830,396** | 876.24 µs |
+
+All three strategies played the same 2,048 fresh starts. The wider search gained 6.74 percentage points over standard HL-13 (paired 95% CI +4.36 to +9.11). Its win rate had a Wilson 95% interval of 21.75%–25.42%. We timed 128 identical starts per strategy in separate single-thread runs on an Apple M5 Pro. The 1 ms budget applies to the average across moves.
+
+[Source and weights](training/hl-13/) · [Search parameters](training/hl-1ms/selection.json) · [Results](training/hl-1ms/results.json) · [Replay logs](training/hl-1ms/games/) · [Verification instructions](training/hl-1ms/README.md)
+
+![Development path and measured Pareto frontier for Threes Meadow, from 11.7% to 23.54%](docs/threes-pareto.png)
+
+[Vector chart](docs/threes-pareto.svg) · The chart compares historical experiments on different starts. The [11.7% baseline](RL-V43-EARLY-DEPTH.md) uses a [separate timing measurement](RL-V68-PROFILE.md) under parallel load. Use the table above for a matched comparison.
+
+## Earlier 100 µs experiments
+
+In a separate [16,384-game paired test](RL-HL-13.md), standard HL-13 won 2,876 games (17.55%) versus 2,869 for HL-12 (17.51%). It missed its 18% target. The [browser demo](https://theonefkguy.github.io/threes-meadow-ai/) still runs HL-12.
+
 **HL-12 reached 12288 in 2,876 of 16,384 fresh games (17.55%).** The native build reached 6144 in 73.40% of games and averaged 740,138 points. HL-11 reached 12288 in 16.00% on the same starts. A separate single-thread run of 512 games on an Apple M5 Pro averaged 89.86 µs per move. [Study](RL-HL-12.md) · [Native code and weights](training/hl-12/)
 
 ## Play

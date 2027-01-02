@@ -1,0 +1,50 @@
+{
+  "screen": {
+    "files": {
+      "../hl-12/formal/new/b0.txt.gz": "0507c3e63dccf56ef97065300859e3c3122fc33535112e0a71c652e0803b2dbd",
+      "../hl-12/formal/new/b1.txt.gz": "819483b851d41236248fb6dff4f6fc0fb884de6175a93a2d21b1dba75c8dc390",
+      "../hl-12/formal/new/b2.txt.gz": "0ae23f09499dc6c16725482747ee9df29a715977acd7d5417db3a77350af9b85",
+      "../hl-12/formal/new/b3.txt.gz": "88ccee77c7481974096643d17210de0d4f8fedc25b6d3ec5c2976a7ba26aa58a",
+      "../hl-12/formal/new/b4.txt.gz": "8713ce788348cb60aceb55c9777e0ab32d0eb3dc68786a594fa7d54bfb44c7a2",
+      "../hl-12/formal/new/b5.txt.gz": "e16ac99e315e2777f650ebd6ecef0d95edabf6edcedfced5fd2c6223aa61f54f",
+      "../hl-12/formal/new/b6.txt.gz": "b6bdd71064a2ef53aabc1c56a637846a4ee8d737416879d10c9996d559fda71b",
+      "../hl-12/formal/new/b7.txt.gz": "fc49370a4a4807186fa8df84c713568a6d75fea6dcf97fb916aa5e2c77fe6915"
+    },
+    "games": 8192,
+    "raw": "48244f4829aad62f828b09a896c738e4a9453ca51614bf112f9237a8935ffb10"
+  },
+  "train": {
+    "files": {
+      "../hl-10/focused/formal/a.txt.gz": "61e8099b3d3ba928e08f48076cb2e8a2ecec50acd91ec5a2b2284ed63ea9056e",
+      "../hl-10/focused/formal/b.txt.gz": "89144008cbfbdf255a4cbefc26202fd90e1b255783a8ad93676c4478c76abe98",
+      "../hl-11/extended/new/a0.txt.gz": "ada2790ba2c798b91c55faac7663c3a9c9d0206727efd1fa8d2d020d8577c3a5",
+      "../hl-11/extended/new/a1.txt.gz": "40060994e7cdae70571403879a136e1c6ff80fc9829691060668a52d570332c4",
+      "../hl-11/extended/new/a2.txt.gz": "a6dfc2d77e95c545a95292021a6b42bc154a3a6f2e88b4ed2482bc213d5fc332",
+      "../hl-11/extended/new/a3.txt.gz": "d31ddbeb139c00f6c5f63947ed6f1a4fbeea44c1e55b8cd363692a2cc6140b0f",
+      "../hl-11/extended/new/a4.txt.gz": "3431612fe3bc4e097338ac57a5cb0e9ef8f77a1af613ebe40f22ace3ccdfeae9",
+      "../hl-11/extended/new/a5.txt.gz": "73484d010c2078d29cbca99ca4cd000ab2756a917050f735d44fc9d53b28a739",
+      "../hl-11/extended/new/a6.txt.gz": "cc264ca5696692e5d60fa0e8fc674e9a12193d251d69c2f72f7cb94be4023d4e",
+      "../hl-11/extended/new/a7.txt.gz": "b3809d713c5e0e3ecb58aa87f7e2145d5bf6efaf0a88a3462118212cec40dc1a",
+      "../hl-11/extended/new/b0.txt.gz": "60871f86293682aaff42b667e9060388c9f59d217711f3b3b3f9b4955885b827",
+      "../hl-11/extended/new/b1.txt.gz": "39b3cf2975e04d6817c621077ecbc3290046e3e9a44f67e781099a3ea1b21bd6",
+      "../hl-11/extended/new/b2.txt.gz": "5a4765c5a66c9c28578180021b611f17b1a972a35457af5065d065d2508f0e66",
+      "../hl-11/extended/new/b3.txt.gz": "10499efa3d34b568ecbe585ee9828ab6f5ee3fe74aade31a5f0da53f54bdf098",
+      "../hl-11/extended/new/b4.txt.gz": "7eeb6c2044b9e86f1b6346ad72f653cbbd679e1584d7bb7865adfb174bf00638",
+      "../hl-11/extended/new/b5.txt.gz": "f006a3faf20ff2c7ab3d3fbc9ec0068a2868e03c73c242fda0e8d2d62713fc83",
+      "../hl-11/extended/new/b6.txt.gz": "fa807a1764cb27f6ce1c7481af7d9925f22a1455c2597dfc14d861203c007bbe",
+      "../hl-11/extended/new/b7.txt.gz": "cf5db0fa9b5015987d72288469de760724fc1433e5f5c303b1290aeb8bb0da20",
+      "../hl-11/formal/a.txt.gz": "92c03ee6e676e89d021d90e9e4558b070a52a081a7c38ccf8ebd179527dd909f",
+      "../hl-11/formal/b.txt.gz": "8ec532ae8a6cfb9f52d66a50bcfcec1407fdb3ef57bea0fb2be66a7cd3fb0a0f",
+      "../hl-12/formal/new/a0.txt.gz": "64301f48e43973f3adc8db5c1c727a7a34e0fa94d0bb7ae1ba0a16a5eed9b42d",
+      "../hl-12/formal/new/a1.txt.gz": "ee34c3783db220d2a7ce37d508282784c79b1d4d7dcdc0891d5949c31273f27e",
+      "../hl-12/formal/new/a2.txt.gz": "ad2fbef5fdd3af74633b6bb6f954b9cdef65b76f4d6c6f1ef379b0dee7f2732f",
+      "../hl-12/formal/new/a3.txt.gz": "4bf6066b66360c10df1c5a2325c63b3458f9325b2438076f1ae7dd834a97335e",
+      "../hl-12/formal/new/a4.txt.gz": "e6cd565dfc21dea7a605ca103083224ea21fc48e5f2d9e9eaf656fda630a2ea5",
+      "../hl-12/formal/new/a5.txt.gz": "5d7666edaf5674bbe084295c9f6394696ee81011befa333c5af95b3ff3442b13",
+      "../hl-12/formal/new/a6.txt.gz": "fec5d6bc0a668a27d193797d74aca400f01c2081e0301c506802058191c524bc",
+      "../hl-12/formal/new/a7.txt.gz": "c9c8d892fc1030737b0ca09259ebcfd68896ff5115e00e204f6331142da47a6a"
+    },
+    "games": 28672,
+    "raw": "09ded1efa3f36008d0b3ef155f533eee9a2db85913b537448cfd46ffc1927993"
+  }
+}

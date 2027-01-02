@@ -1,0 +1,88 @@
+{
+  "metrics": {
+    "broad": {
+      "fresh": {
+        "cpuSeconds": 472.84382,
+        "games": 1536,
+        "hits12288": 271,
+        "hits6144": 1117,
+        "steps": 2703921,
+        "totalScore": 1134348978
+      },
+      "past": {
+        "cpuSeconds": 631.523205,
+        "games": 2048,
+        "hits12288": 338,
+        "hits6144": 1508,
+        "steps": 3620486,
+        "totalScore": 1504976121
+      },
+      "total": {
+        "cpuSeconds": 1104.367025,
+        "games": 3584,
+        "hits12288": 609,
+        "hits6144": 2625,
+        "steps": 6324407,
+        "totalScore": 2639325099
+      }
+    },
+    "plain": {
+      "fresh": {
+        "cpuSeconds": 454.436867,
+        "games": 1536,
+        "hits12288": 267,
+        "hits6144": 1117,
+        "steps": 2704645,
+        "totalScore": 1131958677
+      },
+      "past": {
+        "cpuSeconds": 638.97587,
+        "games": 2048,
+        "hits12288": 365,
+        "hits6144": 1508,
+        "steps": 3623394,
+        "totalScore": 1527219771
+      },
+      "total": {
+        "cpuSeconds": 1093.4127369999999,
+        "games": 3584,
+        "hits12288": 632,
+        "hits6144": 2625,
+        "steps": 6328039,
+        "totalScore": 2659178448
+      }
+    },
+    "weighted": {
+      "fresh": {
+        "cpuSeconds": 469.18667899999997,
+        "games": 1536,
+        "hits12288": 258,
+        "hits6144": 1117,
+        "steps": 2704781,
+        "totalScore": 1123416717
+      },
+      "past": {
+        "cpuSeconds": 632.274906,
+        "games": 2048,
+        "hits12288": 366,
+        "hits6144": 1508,
+        "steps": 3619011,
+        "totalScore": 1526155962
+      },
+      "total": {
+        "cpuSeconds": 1101.461585,
+        "games": 3584,
+        "hits12288": 624,
+        "hits6144": 2625,
+        "steps": 6323792,
+        "totalScore": 2649572679
+      }
+    }
+  },
+  "order": [
+    "plain",
+    "weighted",
+    "broad"
+  ],
+  "tier": 0
+}

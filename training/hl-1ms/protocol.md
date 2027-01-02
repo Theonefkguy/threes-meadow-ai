@@ -1,0 +1,7 @@
+# One millisecond survey
+
+The question is how HL-13 plays with up to 1,000 CPU microseconds per move on average. The executable, all weights, bonus policy switches, observation interface, ordinary opening and stopping rule stay fixed. Only search parameters change. Legal moves can cost more than a millisecond. We assess the overall mean across moves. This is a survey of one operating point.
+
+Calibrate with process CPU time from single-thread runs on excluded starts. Ignore calibration outcomes. Freeze the selected arguments and binary identities, then sample 2,048 previously unused starting seeds without replacement. Use the same seeds in all three arms. Do not replace an arm, select a second profile or discard any games based on their result. Record mean terminal score, 6144 and 12288 rates, conditional completion, paired differences, and Wilson intervals. A and B are the first and last eight blocks of 128.
+
+Run 16 independent single-thread engines in parallel. Replay the first eight starts per block (128 total) with no concurrent survey job, for each arm in turn. Require identical trajectories. Measure aggregate process CPU seconds divided by all legal swipes. Include cache resets, playing, deck draws and in-memory trajectory collection. Exclude one warm-up, startup, file access and verification. Parallel CPU measurements do not determine budget compliance. All archived games go through an independent C++ referee. Sample-check with the Python game as well.

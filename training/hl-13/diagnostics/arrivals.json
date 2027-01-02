@@ -1,0 +1,86 @@
+{
+  "milestones": [
+    {
+      "net": 179,
+      "new": 6976,
+      "newOnly": 3769,
+      "old": 6797,
+      "oldOnly": 3590,
+      "stage": "6144+3072+1536"
+    },
+    {
+      "net": 119,
+      "new": 5840,
+      "newOnly": 3543,
+      "old": 5721,
+      "oldOnly": 3424,
+      "stage": "+768"
+    },
+    {
+      "net": 116,
+      "new": 5149,
+      "newOnly": 3313,
+      "old": 5033,
+      "oldOnly": 3197,
+      "stage": "+768+384 or higher"
+    },
+    {
+      "net": 24,
+      "new": 3274,
+      "newOnly": 2420,
+      "old": 3250,
+      "oldOnly": 2396,
+      "stage": "two 768 or higher"
+    },
+    {
+      "net": 19,
+      "new": 2970,
+      "newOnly": 2274,
+      "old": 2951,
+      "oldOnly": 2255,
+      "stage": "two 1536 or higher"
+    },
+    {
+      "net": 15,
+      "new": 2901,
+      "newOnly": 2235,
+      "old": 2886,
+      "oldOnly": 2220,
+      "stage": "two 3072"
+    },
+    {
+      "net": 7,
+      "new": 2880,
+      "newOnly": 2222,
+      "old": 2873,
+      "oldOnly": 2215,
+      "stage": "two 6144"
+    },
+    {
+      "net": 7,
+      "new": 2876,
+      "newOnly": 2220,
+      "old": 2869,
+      "oldOnly": 2213,
+      "stage": "12288"
+    }
+  ],
+  "source": "69af63aa2f04bb9f0b0f7f3ba9f3b4834809f0c7c4ac404754e5d628776894ac",
+  "triple": {
+    "both": {
+      "n": 3207,
+      "winsNew": 1318,
+      "winsOld": 1350
+    },
+    "newOnly": {
+      "n": 3769,
+      "winsNew": 1558,
+      "winsOld": 0
+    },
+    "oldOnly": {
+      "n": 3590,
+      "winsNew": 0,
+      "winsOld": 1519
+    }
+  }
+}

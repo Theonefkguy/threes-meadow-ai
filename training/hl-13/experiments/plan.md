@@ -1,0 +1,9 @@
+# HL-13 development plan
+
+Fit counterfactual evaluations from 28,672 historical games. Keep every seventh game for selecting the regression iteration. Group all candidate moves from each position in the same split. Use the existing HL-12 engine with replacement tables on the B half of the HL-12 archive. Always restart from the observed milestone and compare the next milestone with the original result on the same seed. Compare the four mixtures in stages 1 through 4, then retest at most the top two per stage within four wins of baseline on disjoint later cases. Keep corrections with a positive total gain and no drop on the second set. Evaluate changes to search separately, including earlier forecasts of bonus cards and reallocation of deep comparisons. Screen on later entries in each stage. Development evidence guides selection only.
+
+Use a 100 µs isolated single-thread budget. Primary target is 18% from ordinary openings, with 19% as a stretch goal. Independently check improvement vs HL-12 on 16,384 fresh pairs after freezing, including discordant pairs. No validation seeds for training, selection or subsequent retries.
+
+## Full-game shortlist
+
+Drop the stage 4 table if cumulative wins trail the incumbent after including the additional table-only test. Compare three unmodified-table candidates. Broad uses nearby, wide and nearby for stages 1 to 3. Weighted substitutes value for wide. Plain leaves stage 3 unchanged. Set a shared speed tier with 192 isolated games per strategy, raising the depth 5+ threshold if any candidate exceeds 96 µs. Do not choose a speed tier by wins. Select by combined wins on the last 2,048 held historical starts (never used for stage trials) and 1,536 dedicated new development starts, then lower pilot CPU time for exact ties. Confirm isolated time on a further 320 calibration games, moving to the next faster tier if over 97 µs. Confirm win rate only in the fixed 16,384 fresh pairs.

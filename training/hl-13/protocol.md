@@ -1,0 +1,9 @@
+# HL-13 evaluation
+
+The primary target is 2,950 or more wins (at least 18%) from 16,384 ordinary starts, with isolated single-thread CPU time at most 100 microseconds per legal move. Reaching 19% would require at least 3,113 wins. Games stop at 12288 or no legal moves. The only inputs are the board, the public preview and the counters implied by public history. No knowledge of seed, slot, hidden cards or opponent outcomes is available during decisions.
+
+Use the previous 16,384 HL-12 games for development only, split A for teacher labels and B for continuation tests. The fitting sample also includes 20,480 older trajectories. Freeze a single HL-13 version before sampling. Reserve all previous starts, profiling and calibration seeds. Generate new random 32-bit seeds without replacement. Neither version may be replaced or retried for performance after the test starts.
+
+Run one thread per engine and 16 parallel blocks of 1,024 starts. Measure HL-12 separately using its original program, arguments, weights and the same new starts. After the parallel runs, use the first 32 starts per block (512 games) for a separate single-process CPU measurement of HL-13. Check every move against its parallel run. Include normal dealing, cache resets, decision-making, mechanics, and in-memory records. Exclude compilation, one warm-up game, initialization and disk access. Do not add the timing sample to the win count.
+
+Use Wilson two-sided 95% intervals for the observed rate and a one-sided exact 95% lower limit to assess the 18% population target separately. Report the paired gain and a two-sided exact McNemar test against HL-12, distinguishing a point estimate above target from evidence of improvement. Check every trajectory with the independent C++ referee, and sample both versions with the Python environment.
